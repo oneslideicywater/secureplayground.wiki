@@ -1,4 +1,28 @@
+目前的目标是先建立起来一管用的AS Server.
 
+
+== Client 配置
+
+yml里面这样的配置：
+[source,yml]
+----
+security:
+  oauth2:
+    client:
+      clientId: SampleClientId
+      clientSecret: secret
+      accessTokenUri: http://localhost:8080/oauth/token   // fetch access token
+      userAuthorizationUri: http://localhost:8080/oauth/authorize  // ???
+    resource:
+      userInfoUri: http://localhost:8080/user/userinfo
+----
+这两个链接作用参考：
+https://projects.spring.io/spring-security-oauth/docs/oauth2.html[OAuth 2 Developers Guide]
+
+下面截取部分：
+
+- AuthorizationEndpoint is used to service requests for authorization. Default URL: /oauth/authorize.
+- TokenEndpoint is used to service requests for access tokens. Default URL: /oauth/token.
 
 == reference list
 
