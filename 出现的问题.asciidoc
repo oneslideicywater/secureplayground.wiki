@@ -1,0 +1,14 @@
+访问OAuth Client `/login`出现了这个问题：
+
+[source,xml]
+----
+<oauth>
+  <error_description>
+   Full authentication is required to access this resource
+   </error_description>
+   <error>unauthorized</error>
+</oauth>
+----
+
+经过两次跳转：
+
