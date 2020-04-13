@@ -1,0 +1,41 @@
+== 怎样加入自定义拦截器
+
+参考连接： https://stackoverflow.com/questions/31082981/spring-boot-adding-http-request-interceptors[Spring Boot Adding Http Request Interceptors]
+
+[source,java]
+----
+@Configuration
+public class WebMvcConfig implements WebMvcConfigurer {
+
+    @Autowired
+    HandlerInterceptor interceptor;
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(interceptor);
+    }
+
+}
+----
+
+然后加入自定义拦截器：
+
+[source,java]
+----
+@Component
+public class MyCustomInterceptor implements HandlerInterceptor {
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        // add monitor info
+        printInfo(request);
+        return true;
+    }
+
+    private void printInfo(HttpServletRequest request){
+        System.out.println("Request Method:"+request.getMethod());
+        System.out.println("Request URI:"+request.getRequestURI());
+    }
+}
+
+----
